@@ -1,0 +1,63 @@
+# How to use Claude Code with DeepSeek, and what 100 steps cost
+
+Claude Code can run on other models. You keep the same tool and commands, and only the model behind it changes. Here is how to do that with DeepSeek.
+
+*This guide is by [OakLM](https://oaklm.com), the API it uses. DeepSeek's own API works with Claude Code too, and [their guide is here](https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code).*
+
+## 1. Get a key
+
+Create an account on [oaklm.com](https://oaklm.com), then create an API key in the console. New accounts can start with $0.25 of free credit, no card needed. The number per day is limited, and each network gets one about once a month.
+
+## 2. Start Claude Code
+
+You need Node.js 22 or newer. On Windows, use WSL.
+
+```bash
+npm install -g https://oaklm.com/cli/oak.tgz
+oak claude
+```
+
+Paste your key when it asks. It opens Claude Code on DeepSeek Flash 4.1 Cyber, a modified DeepSeek Flash 4.1. Your usual `claude` command keeps its own settings and account.
+
+Codex and OpenCode work the same way with `oak codex` and `oak opencode`.
+
+### Without the launcher
+
+For macOS, Linux and WSL, if you already have Claude Code. First run this line and paste your key. The terminal hides it.
+
+```bash
+printf 'Paste your OakLM API key, then press Enter: '; read -rs OAKLM_API_KEY; echo; export OAKLM_API_KEY
+```
+
+Then run these lines in the same terminal. They only count for that window.
+
+```bash
+export ANTHROPIC_BASE_URL=https://api.oaklm.com
+export ANTHROPIC_AUTH_TOKEN="$OAKLM_API_KEY"
+export ANTHROPIC_MODEL=deepseek-flash-4.1-cyber
+export ANTHROPIC_DEFAULT_FABLE_MODEL=$ANTHROPIC_MODEL
+export ANTHROPIC_DEFAULT_OPUS_MODEL=$ANTHROPIC_MODEL
+export ANTHROPIC_DEFAULT_SONNET_MODEL=$ANTHROPIC_MODEL
+export ANTHROPIC_DEFAULT_HAIKU_MODEL=$ANTHROPIC_MODEL
+export CLAUDE_CODE_MAX_CONTEXT_TOKENS=1000000
+export CLAUDE_CODE_MAX_OUTPUT_TOKENS=8192
+claude
+```
+
+## What it costs
+
+A step is one request: reading a file, running a command or writing an answer. In a longer session, most of the input is cached and much cheaper.
+
+With 180,000 input tokens per step, 170,000 of them cached, and 600 output tokens, 100 steps cost about $0.14 on this model (24 December 2026). This is an example, not a promise. With less in the cache, you pay more. [Current prices](https://oaklm.com/models)
+
+## What works
+
+Reading and editing files, running commands, sub-agents, MCP tools and `/compact`.
+
+We would use it for reading code, small fixes, tests and scripts, and keep a bigger model for the hard problems. Check every change before you keep it.
+
+## Questions
+
+See the [docs](https://oaklm.com/docs) or write to support@oaklm.com. Never post your API key in an issue.
+
+*OakLM is not affiliated with Anthropic, OpenAI, OpenCode or DeepSeek.*
