@@ -48,7 +48,7 @@ claude
 
 A step is one request: reading a file, running a command or writing an answer. In a longer session, most of the input is cached and much cheaper.
 
-With 180,000 input tokens per step, 170,000 of them cached, and 600 output tokens, 100 steps cost about $0.14 on this model (24 December 2026). This is an example, not a promise. With less in the cache, you pay more. [Current prices](https://oaklm.com/models)
+With 180,000 input tokens per step, 170,000 of them cached, and 600 output tokens, 100 steps cost about $0.21 on this model (27 December 2026). This is an example, not a promise. With less in the cache, you pay more. [Current prices](https://oaklm.com/models)
 
 ## What works
 
