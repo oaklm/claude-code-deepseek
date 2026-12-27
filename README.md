@@ -6,7 +6,7 @@ Claude Code can run on other models. You keep the same tool and commands, and on
 
 ## 1. Get a key
 
-Create an account on [oaklm.com](https://oaklm.com), then create an API key in the console. New accounts can start with $0.25 of free credit, no card needed. The number per day is limited, and each network gets one about once a month.
+Create an account on [oaklm.com](https://oaklm.com), then create an API key in the console. Top-ups start at $5, and the credit never expires. Your first top-up is doubled, with up to $20 of extra credit.
 
 ## 2. Start Claude Code
 
