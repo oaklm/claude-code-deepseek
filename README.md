@@ -50,6 +50,15 @@ A step is one request: reading a file, running a command or writing an answer. I
 
 With 180,000 input tokens per step, 170,000 of them cached, and 600 output tokens, 100 steps cost about $0.21 on this model (27 December 2026). This is an example, not a promise. With less in the cache, you pay more. [Current prices](https://oaklm.com/models)
 
+Two ways to see your own numbers:
+
+- The [calculator](https://oaklm.com/calculator) shows what your hours or tokens cost on each model.
+- [token-receipt](https://github.com/oaklm/token-receipt) adds up what Claude Code and Codex already used on your computer. Nothing leaves your computer.
+
+```bash
+npx github:oaklm/token-receipt
+```
+
 ## What works
 
 Reading and editing files, running commands, sub-agents, MCP tools and `/compact`.
