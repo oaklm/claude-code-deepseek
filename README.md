@@ -61,6 +61,21 @@ Two ways to see your own numbers:
 npx github:oaklm/token-receipt
 ```
 
+## No token limit until 31 January 2027
+
+OakLM's Canopy ($49) and Summit ($99) plans come with a year-end promo. These two models have no token limit and take nothing from your plan usage:
+
+- `deepseek-flash-4.1-cyber-promo`
+- `deepseek-v4.1-flash-1214-promo`
+
+Canopy runs up to 5 requests at once on them and Summit up to 20, counted for both models together. An agent usually sends one request at a time.
+
+Unlimited while it's running. Promo uses spare capacity and can pause. Your normal plan usage still works on our other models.
+
+You get it when you order one of these plans by 31 January 2027 (UTC), or earlier if our capacity runs out. The [Terms](https://oaklm.com/terms) have the whole rule. [See the plans](https://oaklm.com/pricing)
+
+In Claude Code, type `/model`, choose one of the two and press `s`. Without the launcher, use its name in the `ANTHROPIC_MODEL` line above.
+
 ## What works
 
 Reading and editing files, running commands, sub-agents, MCP tools and `/compact`.
