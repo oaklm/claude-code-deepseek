@@ -72,7 +72,7 @@ Canopy runs up to 5 requests at once on them and Summit up to 20, counted for bo
 
 Unlimited while it's running. Promo uses spare capacity and can pause. Your normal plan usage still works on our other models.
 
-You get it when you order one of these plans by 31 January 2027 (UTC), or earlier if our capacity runs out. The [Terms](https://oaklm.com/terms) have the whole rule. [See the plans](https://oaklm.com/pricing)
+Order one of these plans by 31 January 2027 (UTC) to get it. We stop the offer earlier when our capacity runs out. The [Terms](https://oaklm.com/terms) have the whole rule. [See the plans](https://oaklm.com/pricing)
 
 In Claude Code, type `/model`, choose one of the two and press `s`. Without the launcher, use its name in the `ANTHROPIC_MODEL` line above.
 
