@@ -13,7 +13,7 @@ Create an account on [oaklm.com](https://oaklm.com), then create an API key in t
 You need Node.js 22 or newer. On Windows, use WSL.
 
 ```bash
-npm install -g https://oaklm.com/cli/oak.tgz
+npm install -g @oaklm/cli
 oak claude
 ```
 
