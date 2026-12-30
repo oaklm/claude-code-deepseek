@@ -58,7 +58,7 @@ Two ways to see your own numbers:
 - [token-receipt](https://github.com/oaklm/token-receipt) adds up what Claude Code and Codex already used on your computer. Nothing leaves your computer.
 
 ```bash
-npx github:oaklm/token-receipt
+npx @oaklm/receipt
 ```
 
 ## What works
