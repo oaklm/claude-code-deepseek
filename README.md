@@ -17,7 +17,7 @@ npm install -g @oaklm/cli
 oak claude
 ```
 
-Paste your key when it asks. It opens Claude Code on DeepSeek Flash 4.1 Cyber, a modified DeepSeek Flash 4.1. Your usual `claude` command keeps its own settings and account.
+Paste your key when it asks. It opens Claude Code on DeepSeek V4.1 Flash 1214. Your usual `claude` command keeps its own settings and account.
 
 Codex and OpenCode work the same way with `oak codex` and `oak opencode`.
 
@@ -34,7 +34,7 @@ Then run these lines in the same terminal. They only count for that window.
 ```bash
 export ANTHROPIC_BASE_URL=https://api.oaklm.com
 export ANTHROPIC_AUTH_TOKEN="$OAKLM_API_KEY"
-export ANTHROPIC_MODEL=deepseek-flash-4.1-cyber
+export ANTHROPIC_MODEL=deepseek-v4.1-flash-1214
 export ANTHROPIC_DEFAULT_FABLE_MODEL=$ANTHROPIC_MODEL
 export ANTHROPIC_DEFAULT_OPUS_MODEL=$ANTHROPIC_MODEL
 export ANTHROPIC_DEFAULT_SONNET_MODEL=$ANTHROPIC_MODEL
@@ -48,7 +48,7 @@ claude
 
 A step is one request: reading a file, running a command or writing an answer. In a longer session, most of the input is cached and much cheaper.
 
-With 180,000 input tokens per step, 170,000 of them cached, and 600 output tokens, 100 steps cost about $0.21 on this model (27 December 2026). This is an example, not a promise. With less in the cache, you pay more. [Current prices](https://oaklm.com/models)
+With 180,000 input tokens per step, 170,000 of them cached, and 600 output tokens, 100 steps cost about $0.05 on this model (31 December 2026). This is an example, not a promise. With less in the cache, you pay more. [Current prices](https://oaklm.com/models)
 
 [OakLM or DeepSeek's own API](https://oaklm.com/compare/deepseek) compares both and says when DeepSeek is the better choice.
 
@@ -66,6 +66,8 @@ npx @oaklm/receipt
 Reading and editing files, running commands, sub-agents, MCP tools and `/compact`.
 
 We would use it for reading code, small fixes, tests and scripts, and keep a bigger model for the hard problems. Check every change before you keep it.
+
+The model is sometimes busy. A request that fails before any answer text arrives is free, and `/model` shows the other models you can use.
 
 ## Questions
 
