@@ -55,6 +55,7 @@ With 180,000 input tokens per step, 170,000 of them cached, and 600 output token
 Two ways to see your own numbers:
 
 - The [calculator](https://oaklm.com/calculator) shows what your hours or tokens cost on each model.
+- [pull-request-review](https://github.com/oaklm/pull-request-review) is a GitHub Action that lets the same model read every pull request. Its comment says what the review cost.
 - [token-receipt](https://github.com/oaklm/token-receipt) adds up what Claude Code and Codex already used on your computer. Nothing leaves your computer.
 
 ```bash
