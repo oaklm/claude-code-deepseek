@@ -6,7 +6,7 @@ Claude Code can run on other models. You keep the same tool and commands, and on
 
 ## 1. Get a key
 
-Create an account on [oaklm.com](https://oaklm.com), then create an API key in the console. Top-ups start at $5, and the credit never expires.
+Open [Get your API key](https://oaklm.com/#keys). Add $5 of credit or more, save your sign-in code and create the key. The credit never expires.
 
 ## 2. Start Claude Code
 
@@ -70,6 +70,16 @@ We would use it for reading code, small fixes, tests and scripts, and keep a big
 The model is sometimes busy. A request that fails before any answer text arrives is free, and `/model` shows the other models you can use.
 
 ## Questions
+
+### Is there a monthly plan for DeepSeek in Claude Code?
+
+OakLM has 30-day plans for $19, $49 and $99. They work in Claude Code, Codex and OpenCode with every model on [our list](https://oaklm.com/models). They are our own plans, not DeepSeek's. [Pricing](https://oaklm.com/pricing) shows how much each one pays for.
+
+### Do I need an email address?
+
+No. You sign in with a random 16-digit code. Save it, because nobody can reset a lost one. The company that handles your payment may ask for your name and email, so a payment is not anonymous.
+
+### Where can I ask something else?
 
 See the [docs](https://oaklm.com/docs) or write to support@oaklm.com. Never post your API key in an issue.
 
