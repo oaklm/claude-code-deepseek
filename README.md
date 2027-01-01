@@ -65,9 +65,11 @@ The same model can also read every pull request on GitHub: [pull-request-review]
 
 ## What works
 
-Reading and editing files, running commands, sub-agents, MCP tools and `/compact`.
+Reading and editing files, running commands, sub-agents, MCP tools and `/compact`. The model also reads screenshots and other pictures (PNG, JPEG, WebP and GIF). Paste one, or name the file. PDFs do not work.
 
 We would use it for reading code, small fixes, tests and scripts, and keep a bigger model for the hard problems. Check every change before you keep it.
+
+For a careful review, give it one file at a time. On a very large one it can think until its reply is full. OakLM then asks it once more without thinking, so you get an answer, and your request log marks it, because such an answer can be less careful.
 
 The model is sometimes busy. A request that fails before any answer text arrives is free, and `/model` shows the other models you can use.
 
