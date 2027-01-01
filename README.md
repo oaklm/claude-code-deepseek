@@ -23,25 +23,63 @@ Codex and OpenCode work the same way with `oak codex` and `oak opencode`.
 
 ### Without the launcher
 
-For macOS, Linux and WSL, if you already have Claude Code. First run this line and paste your key. The terminal hides it.
+Saved provider settings can send your key to the wrong service. If the block finds a conflict or cannot check a linked project, it stops before starting Claude Code and names the file or folder. Use `oak claude` instead.
+
+If your organization manages Claude Code, check with your administrator first. Before sending a message, use `/status` to check that the base URL is `https://api.oaklm.com`.
+
+On macOS, Linux or WSL, run this line in Bash or Zsh and paste your API key when prompted. The terminal hides it.
 
 ```bash
 printf 'Paste your OakLM API key, then press Enter: '; read -rs OAKLM_API_KEY; echo; export OAKLM_API_KEY
 ```
 
-Then run these lines in the same terminal. They only count for that window.
+In a project folder you trust, run the whole block in the same terminal. It starts one Claude Code session with OakLM and leaves your settings files unchanged.
 
 ```bash
-export ANTHROPIC_BASE_URL=https://api.oaklm.com
-export ANTHROPIC_AUTH_TOKEN="$OAKLM_API_KEY"
-export ANTHROPIC_MODEL=deepseek-v4.1-flash-1214
-export ANTHROPIC_DEFAULT_FABLE_MODEL=$ANTHROPIC_MODEL
-export ANTHROPIC_DEFAULT_OPUS_MODEL=$ANTHROPIC_MODEL
-export ANTHROPIC_DEFAULT_SONNET_MODEL=$ANTHROPIC_MODEL
-export ANTHROPIC_DEFAULT_HAIKU_MODEL=$ANTHROPIC_MODEL
-export CLAUDE_CODE_MAX_CONTEXT_TOKENS=1000000
-export CLAUDE_CODE_MAX_OUTPUT_TOKENS=16384
-claude
+(
+  set -e
+  [ "$OAKLM_API_KEY" ] || { echo 'Not started. Run the key prompt first.'; exit 1; }
+  names='ANTHROPIC_|CLAUDE_CODE_(API_KEY|EXTRA_BODY|OAUTH|SUBAGENT_MODEL|USE)|apiKeyHelper|customHeadersHelper|forceLogin'
+  dir=$(pwd -P)
+  linked=
+  set -- "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json" "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/.config.json" "${CLAUDE_CONFIG_DIR:-$HOME}/.claude.json"
+  while [ "$dir" ]; do
+    set -- "$@" "$dir/.claude/settings.json" "$dir/.claude/settings.local.json"
+    if [ -f "$dir/.git" ]; then linked=${linked:-$dir}; fi
+    dir=${dir%/*}
+  done
+  gitdir=$(command env -u GIT_DIR -u GIT_COMMON_DIR git rev-parse --git-common-dir 2>/dev/null) || gitdir=
+  if [ "$gitdir" ]; then
+    set -- "$@" "$gitdir/../.claude/settings.json" "$gitdir/../.claude/settings.local.json"
+  elif [ "$linked" ]; then
+    echo "Not started. git cannot find the main checkout of $linked, where Claude Code also reads settings. Use Oak instead: https://oaklm.com/with/claude-code"
+    exit 1
+  fi
+  for dir in /etc/claude-code '/Library/Application Support/ClaudeCode'; do set -- "$@" "$dir/managed-settings.json" "$dir/managed-settings.d"; done
+  for who in "" "$USER/"; do set -- "$@" "/Library/Managed Preferences/${who}com.anthropic.claudecode.plist"; done
+  for file in "$@"; do
+    [ -e "$file" ] || continue
+    if [ -f "$file" ]; then
+      LC_ALL=C command grep -Eq -- "$names" "$file" && found=0 || found=$?
+      [ $found = 1 ] && continue
+    fi
+    help='Use Oak instead, which works beside that file: https://oaklm.com/with/claude-code'
+    case $file in /etc/* | /Library/*) help='Ask whoever manages this computer first.' ;; esac
+    echo "Not started. $file can set another API, key or model. $help"
+    exit 1
+  done
+  unset ANTHROPIC_API_KEY CLAUDE_CODE_EXTRA_METADATA $(command env | LC_ALL=C command sed -nE "s/^(($names)[A-Za-z0-9_]*)=.*/\1/p")
+  export ANTHROPIC_BASE_URL=https://api.oaklm.com
+  export ANTHROPIC_AUTH_TOKEN="$OAKLM_API_KEY"
+  export ANTHROPIC_MODEL=deepseek-v4.1-flash-1214
+  export ANTHROPIC_DEFAULT_FABLE_MODEL=$ANTHROPIC_MODEL
+  export ANTHROPIC_DEFAULT_OPUS_MODEL=$ANTHROPIC_MODEL
+  export ANTHROPIC_DEFAULT_SONNET_MODEL=$ANTHROPIC_MODEL
+  export ANTHROPIC_DEFAULT_HAIKU_MODEL=$ANTHROPIC_MODEL
+  export CLAUDE_CODE_MAX_CONTEXT_TOKENS=1000000
+  export CLAUDE_CODE_MAX_OUTPUT_TOKENS=16384
+  exec env claude --settings '{"env":{"ANTHROPIC_BASE_URL":"https://api.oaklm.com"}}'
+)
 ```
 
 ## What it costs
